@@ -1,0 +1,408 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="generator" content="PhpSpreadsheet, https://github.com/PHPOffice/PhpSpreadsheet">
+      <meta name="author" content="openpyxl" />
+      <meta name="company" content="Microsoft Corporation" />
+    <style type="text/css">
+      html { font-family:Calibri, Arial, Helvetica, sans-serif; font-size:11pt; background-color:white }
+      a.comment-indicator:hover + div.comment { background:#ffd; position:absolute; display:block; border:1px solid black; padding:0.5em }
+      a.comment-indicator { background:red; display:inline-block; border:1px solid black; width:0.5em; height:0.5em }
+      div.comment { display:none }
+      table { border-collapse:collapse; page-break-after:always }
+      .gridlines td { border:1px dotted black }
+      .gridlines th { border:1px dotted black }
+      .b { text-align:center }
+      .e { text-align:center }
+      .f { text-align:right }
+      .inlineStr { text-align:left }
+      .n { text-align:right }
+      .s { text-align:left }
+      td.style0 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Calibri'; font-size:11pt; background-color:white }
+      th.style0 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Calibri'; font-size:11pt; background-color:white }
+      td.style1 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:14pt; background-color:white }
+      th.style1 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:14pt; background-color:white }
+      td.style2 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style2 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style3 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-style:italic; color:#595959; font-family:'Arial'; font-size:9pt; background-color:white }
+      th.style3 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-style:italic; color:#595959; font-family:'Arial'; font-size:9pt; background-color:white }
+      td.style4 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      th.style4 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      td.style5 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:#FFFF00 }
+      th.style5 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:#FFFF00 }
+      td.style6 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style6 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style7 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style7 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style8 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style8 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style9 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:#FFFF00 }
+      th.style9 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:#FFFF00 }
+      td.style10 { vertical-align:middle; text-align:center; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#FFFFFF; font-family:'Arial'; font-size:10pt; background-color:#1F3864 }
+      th.style10 { vertical-align:middle; text-align:center; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#FFFFFF; font-family:'Arial'; font-size:10pt; background-color:#1F3864 }
+      td.style11 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style11 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style12 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style12 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style13 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style13 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style14 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style14 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style15 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style15 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style16 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style16 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style17 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style17 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style18 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style18 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style19 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style19 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style20 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style20 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style21 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style21 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style22 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style22 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#008000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style23 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style23 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style24 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      th.style24 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      td.style25 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      th.style25 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      td.style26 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      th.style26 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; font-weight:bold; color:#000000; font-family:'Arial'; font-size:10pt; background-color:#D9E1F2 }
+      td.style27 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style27 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style28 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style28 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:white }
+      td.style29 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:#FFFF00 }
+      th.style29 { vertical-align:bottom; border-bottom:1px solid #BFBFBF !important; border-top:1px solid #BFBFBF !important; border-left:1px solid #BFBFBF !important; border-right:1px solid #BFBFBF !important; color:#0000FF; font-family:'Arial'; font-size:10pt; background-color:#FFFF00 }
+      td.style30 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      th.style30 { vertical-align:bottom; border-bottom:none #000000; border-top:none #000000; border-left:none #000000; border-right:none #000000; color:#000000; font-family:'Arial'; font-size:10pt; background-color:white }
+      table.sheet0 col.col0 { width:419.54443963pt }
+      table.sheet0 col.col1 { width:85.39999902pt }
+      table.sheet0 col.col2 { width:85.39999902pt }
+      table.sheet0 col.col3 { width:284.6666634pt }
+      table.sheet0 tr { height:15pt }
+      table.sheet0 tr.row0 { height:17.4pt }
+      table.sheet0 tr.row37 { height:26.4pt }
+    </style>
+  </head>
+
+  <body>
+<style>
+@page { margin-left: 0.75in; margin-right: 0.75in; margin-top: 1in; margin-bottom: 1in; }
+body { margin-left: 0.75in; margin-right: 0.75in; margin-top: 1in; margin-bottom: 1in; }
+</style>
+    <table border="0" cellpadding="0" cellspacing="0" id="sheet0" class="sheet0">
+        <col class="col0">
+        <col class="col1">
+        <col class="col2">
+        <col class="col3">
+        <tbody>
+          <tr class="row0">
+            <td class="column0 style1 s">Genesis Gate S - Pricing &amp; Unit Economics Model (EGP)</td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row1">
+            <td class="column0 style3 s">Legend: blue text = input you can change | black = formula | green = link to another sheet | yellow fill = key assumption</td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row2">
+            <td class="column0 style3 s">Change only blue cells. All other sheets recalculate automatically. All amounts in EGP, excluding VAT unless stated.</td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row3">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row4">
+            <td class="column0 style4 s">A. Pricing</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row5">
+            <td class="column0 style2 s">Device price (ex VAT)</td>
+            <td class="column1 style5 n">75,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Target list price after proofs (pentest, fixes). Founding price discussed: 52,000</td>
+          </tr>
+          <tr class="row6">
+            <td class="column0 style2 s">Monthly subscription price (ex VAT)</td>
+            <td class="column1 style5 n">3,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">With human service (SOC-lite, monthly report)</td>
+          </tr>
+          <tr class="row7">
+            <td class="column0 style2 s">VAT rate</td>
+            <td class="column1 style6 n">14.0%</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Collected from customer and paid to tax authority; not company revenue</td>
+          </tr>
+          <tr class="row8">
+            <td class="column0 style2 s">Subscription months per year</td>
+            <td class="column1 style7 n">12</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row9">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row10">
+            <td class="column0 style4 s">B. Unit costs</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row11">
+            <td class="column0 style2 s">Hardware cost per unit</td>
+            <td class="column1 style5 n">37,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Stated by Gabriel (Dec 2026). Verify against supplier quotes incl. shipping &amp; customs</td>
+          </tr>
+          <tr class="row12">
+            <td class="column0 style2 s">Installation &amp; shipping per unit</td>
+            <td class="column1 style8 n">1,500</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Assumption - verify</td>
+          </tr>
+          <tr class="row13">
+            <td class="column0 style2 s">Warranty reserve (% of hardware cost)</td>
+            <td class="column1 style6 n">5.0%</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Assumption - verify</td>
+          </tr>
+          <tr class="row14">
+            <td class="column0 style2 s">Business Dev commission (% of device price)</td>
+            <td class="column1 style6 n">5.0%</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Assumption - set in written agreement</td>
+          </tr>
+          <tr class="row15">
+            <td class="column0 style2 s">Subscription direct cost per customer per month</td>
+            <td class="column1 style8 n">300</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Hosting, threat feeds, tools. Assumption - verify</td>
+          </tr>
+          <tr class="row16">
+            <td class="column0 style2 s">Corporate income tax rate</td>
+            <td class="column1 style6 n">22.5%</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Approximate - confirm with an accountant</td>
+          </tr>
+          <tr class="row17">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row18">
+            <td class="column0 style4 s">C. Annual overheads (besides payroll)</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row19">
+            <td class="column0 style2 s">Product development &amp; vulnerability fixing</td>
+            <td class="column1 style8 n">60,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">All overheads are proposed assumptions - adjust to your budget</td>
+          </tr>
+          <tr class="row20">
+            <td class="column0 style2 s">Certifications, independent pentest &amp; renewals</td>
+            <td class="column1 style8 n">60,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row21">
+            <td class="column0 style2 s">Marketing &amp; sales</td>
+            <td class="column1 style8 n">72,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row22">
+            <td class="column0 style2 s">General (accountant, legal, tools, office)</td>
+            <td class="column1 style8 n">60,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row23">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row24">
+            <td class="column0 style4 s">D. Allocation of each device's remainder (illustration per device)</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row25">
+            <td class="column0 style2 s">Payroll share</td>
+            <td class="column1 style8 n">8,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Profit before tax = remainder minus these lines (computed in Unit Economics)</td>
+          </tr>
+          <tr class="row26">
+            <td class="column0 style2 s">Product development &amp; fixing vulnerabilities</td>
+            <td class="column1 style8 n">6,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row27">
+            <td class="column0 style2 s">Certifications &amp; pentest</td>
+            <td class="column1 style8 n">3,500</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row28">
+            <td class="column0 style2 s">Marketing &amp; sales</td>
+            <td class="column1 style8 n">3,500</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row29">
+            <td class="column0 style2 s">General overheads</td>
+            <td class="column1 style8 n">2,400</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row30">
+            <td class="column0 style2 s">Emergency &amp; growth reserve</td>
+            <td class="column1 style8 n">2,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row31">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row32">
+            <td class="column0 style4 s">E. Payroll</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row33">
+            <td class="column0 style2 s">Active payroll phase (1, 2 or 3)</td>
+            <td class="column1 style9 n">3</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">1 = incubation/pre-revenue | 2 = early revenue | 3 = after proofs. Salaries are on the Team sheet</td>
+          </tr>
+          <tr class="row34">
+            <td class="column0 style2 s">Founder market-equivalent salary (monthly)</td>
+            <td class="column1 style8 n">8,000</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Used only to value founders' unpaid contribution (sweat equity)</td>
+          </tr>
+          <tr class="row35">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row36">
+            <td class="column0 style4 s">F. Customer scenarios</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row37">
+            <td class="column0 style10 s">Scenario</td>
+            <td class="column1 style10 s">New devices / year</td>
+            <td class="column2 style10 s">Avg active subscribers</td>
+            <td class="column3 style10 s">Notes</td>
+          </tr>
+          <tr class="row38">
+            <td class="column0 style2 s">Cautious</td>
+            <td class="column1 style7 n">6</td>
+            <td class="column2 style7 n">8</td>
+            <td class="column3 style3 s">Customer numbers are assumptions, not forecasts - no paying customers yet</td>
+          </tr>
+          <tr class="row39">
+            <td class="column0 style2 s">Break-even</td>
+            <td class="column1 style7 n">10</td>
+            <td class="column2 style7 n">13</td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row40">
+            <td class="column0 style2 s">Healthy</td>
+            <td class="column1 style7 n">20</td>
+            <td class="column2 style7 n">30</td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row41">
+            <td class="column0 style2 s">Custom (edit me)</td>
+            <td class="column1 style7 n">12</td>
+            <td class="column2 style7 n">16</td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row42">
+            <td class="column0 style2 s">Selected scenario (1-4)</td>
+            <td class="column1 style9 n">2</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row43">
+            <td class="column0 style2 null"></td>
+            <td class="column1 style2 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+          <tr class="row44">
+            <td class="column0 style4 s">G. Market references</td>
+            <td class="column1 style4 null"></td>
+            <td class="column2 style4 null"></td>
+            <td class="column3 style4 null"></td>
+          </tr>
+          <tr class="row45">
+            <td class="column0 style2 s">FortiGate 100F hardware price (Egypt, as listed)</td>
+            <td class="column1 style8 n">104,749</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Source: serverbasket.net/eg (listing). Check whether VAT is included</td>
+          </tr>
+          <tr class="row46">
+            <td class="column0 style2 s">FortiGate 100F annual subscription (get a distributor quote)</td>
+            <td class="column1 style5 null"></td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">LEAVE BLANK until you have a quote. Comparison cells use it</td>
+          </tr>
+          <tr class="row47">
+            <td class="column0 style2 s">FortiGate 60F hardware price (Egypt, as listed)</td>
+            <td class="column1 style8 n">30,969</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">Source: serverbasket.net/eg (listing)</td>
+          </tr>
+          <tr class="row48">
+            <td class="column0 style2 s">Sophos XGS 88 year-1 price incl. VAT &amp; 1-yr subscription</td>
+            <td class="column1 style8 n">53,900</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style3 s">UNVERIFIED - taken from a supplier listing text supplied by user; confirm with supplier</td>
+          </tr>
+          <tr class="row49">
+            <td class="column0 style2 s">Years for total-cost comparison</td>
+            <td class="column1 style7 n">3</td>
+            <td class="column2 style2 null"></td>
+            <td class="column3 style2 null"></td>
+          </tr>
+        </tbody>
+    </table>
+  </body>
+</html>
